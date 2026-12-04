@@ -1,6 +1,6 @@
-# Bluestock Mutual Fund Analytics — Capstone Project
+# Mutual Fund Analytics — Capstone Project
 
-An end-to-end data analytics pipeline for Indian mutual fund data, built as part of a Data Analyst internship at Bluestock Fintech. The project ingests live and historical mutual fund data, cleans and validates it, loads it into a SQLite database, and produces analytical insights and visualisations.
+An end-to-end data analytics pipeline for Indian mutual fund data. The project ingests live and historical mutual fund data, cleans and validates it, loads it into a SQLite database, and produces analytical insights and visualisations.
 
 ## Overview
 
@@ -17,7 +17,7 @@ This project analyses **40 mutual fund schemes across 10 fund houses**, covering
 ## Project Structure
 
 ```
-bluestock_mf_capstone/
+mutual-fund-analytics/
 ├── data/
 │   ├── raw/            # original downloaded files (gitignored)
 │   └── processed/      # cleaned CSVs (gitignored)
@@ -37,35 +37,26 @@ bluestock_mf_capstone/
 
 ## What the Pipeline Does
 
-**1. Data Ingestion**
+**1. Data Ingestion**  
 Fetches live NAV history for key schemes (HDFC Top 100, SBI Bluechip, ICICI Bluechip, and others) from the public mfapi.in API, and loads ten provided datasets covering fund master data, transactions, performance, AUM, and holdings.
 
-**2. Data Cleaning**
+**2. Data Cleaning**  
 Parses and standardises dates, forward-fills NAV across weekends and holidays, removes invalid records, standardises transaction types (SIP / Lumpsum / Redemption), and validates value ranges.
 
-**3. Database**
+**3. Database**  
 Loads cleaned data into a SQLite star schema with dimension and fact tables (`dim_fund`, `fact_nav`, `fact_transactions`, `fact_performance`, `fact_aum`), verified by row-count checks.
 
-**4. Exploratory Analysis**
+**4. Exploratory Analysis**  
 A Jupyter notebook produces 15+ charts covering NAV trends, AUM growth, SIP inflows, investor demographics, geographic distribution, folio growth, return correlations, and sector allocation.
 
 ## Getting Started
 
 ```bash
-# Clone the repo
-git clone https://github.com/nabilatajrin/bluestock_mf_capstone.git
-cd bluestock_mf_capstone
-
-# Install dependencies
+git clone https://github.com/nabila-tajrin/mutual-fund-analytics.git
+cd mutual-fund-analytics
 pip install -r requirements.txt
-
-# Fetch live NAV data
 python scripts/live_nav_fetch.py
-
-# Clean the data
 python scripts/clean_data.py
-
-# Build the database
 python scripts/build_database.py
 ```
 
@@ -80,9 +71,9 @@ Then open `notebooks/EDA_Analysis.ipynb` to explore the analysis.
 
 ## Data Source
 
-Live NAV data from [mfapi.in](https://www.mfapi.in/), a free public API for Indian mutual fund data. Supplementary datasets provided as part of the Bluestock Fintech capstone.
+Live NAV data from [mfapi.in](https://www.mfapi.in/), a free public API for Indian mutual fund data.
 
 ---
 
 **License**  
-MIT © [Nabila Tajrin](https://github.com/nabilatajrin)
+MIT © [Nabila Tajrin](https://github.com/nabila-tajrin)
